@@ -588,6 +588,7 @@
         </div>
         <p class="pe-desc">Faults in real equipment usually build up quietly: a sensor drifts or a pump loses flow, and every reading still looks plausible. This project builds and tests a model-based system that detects those faults and identifies which component failed, using the quadruple-tank process (Johansson, 2000) as the benchmark. Everything runs in Python (NumPy, python-control) at both of Johansson's operating points: P− (minimum phase) and P+ (non-minimum phase).</p>
         <div class="pe-stat">At P−, a bank of observers plus two unknown-input observers named the failed component in all 5 single-fault cases (sensor 1, sensor 2, pump 1, pump 2, and healthy). A CUSUM alarm cut the Kalman filter's smallest reliably detected pump loss from 30% to 5%, with no false alarms in any healthy run.</div>
+        <a href="assets/projects/fault-detection/docs/Fault_Detection_Final_Report.pdf" target="_blank" rel="noopener" class="pe-doclink">View Final Report (PDF) →</a>
         <div class="pe-subhead">What I built</div>
         <ul class="pe-list">
           <li>A nonlinear quadruple-tank model with a closed-form steady state and a hand-derived linearization, checked against a finite-difference Jacobian and Johansson's published time constants. All 30 automated validation checks pass at both operating points.</li>
@@ -1289,6 +1290,11 @@
     const panel = document.getElementById('panel-' + id);
     if (!panel) return;
     const isOpen = panel.classList.contains('open');
+    // Phones can't show an embedded PDF, so open it in a new tab instead
+    if (type === 'pdf' && window.matchMedia('(pointer: coarse)').matches) {
+      window.open(src, '_blank', 'noopener');
+      return;
+    }
     if (!isOpen) {
       if (!panel.dataset.loaded) {
         let el;
