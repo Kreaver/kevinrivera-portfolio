@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kevin Rivera — Robotics &amp; Mechanical Engineer</title>
 <meta name="description" content="Kevin Rivera — Robotics &amp; Mechanical Engineer. M.Eng. Robotics &amp; Autonomy, Duke University.">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -123,6 +124,9 @@
 
   /* ---------- about ---------- */
   .about-grid{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:72px; }
+  .about-grid--panel-only{ grid-template-columns:1fr; max-width:920px; margin:0 auto; }
+  .about-grid--panel-only .panel{ display:grid; grid-template-columns:1fr 1fr; gap:1px; background:var(--line); }
+  .about-grid--panel-only .panel-block{ background:var(--bg); border-bottom:none; }
   .about-grid p{ color:var(--ink-dim); margin-bottom:18px; font-size:16px; }
   .about-grid p strong{ color:var(--ink); font-weight:600; }
   .panel{ border:1px solid var(--line); }
@@ -191,6 +195,62 @@
     .doc-panel embed{ height:420px; }
   }
 
+  /* ---------- project subheads, notes, future work ---------- */
+  .pe-subhead{ font-family:var(--sans); font-size:11px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--navy); margin:22px 0 10px; }
+  .pe-note{ font-family:var(--sans); font-size:12.5px; color:var(--ink-faint); margin:-4px 0 16px; max-width:660px; line-height:1.55; }
+  .pe-list li strong{ color:var(--ink); font-weight:600; }
+  .pe-future{ border:1px solid var(--line); border-left:2px solid var(--gold); background:#fff; padding:2px 22px 4px; margin:8px 0 20px; max-width:680px; }
+  .pe-future .pe-subhead{ color:var(--gold); }
+  .pe-future .pe-note{ margin-top:-2px; }
+
+  /* ---------- figure galleries + lightbox ---------- */
+  .fig-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; margin:0 0 18px; max-width:680px; }
+  .doc-panel .fig-grid{ max-width:none; margin:0; padding:16px 18px; }
+  .fig-thumb{ display:flex; flex-direction:column; gap:6px; padding:6px; background:#fff; border:1px solid var(--line); cursor:zoom-in; text-align:left; font:inherit; transition:border-color .2s; }
+  .fig-thumb:hover, .fig-thumb:focus-visible{ border-color:var(--gold); outline:none; }
+  .fig-thumb img{ width:100%; aspect-ratio:4/3; object-fit:contain; background:#fff; }
+  .fig-thumb span{ font-family:var(--sans); font-size:10.5px; line-height:1.35; color:var(--ink-dim); }
+  .vid-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:14px; padding:16px 18px; }
+  .vid-grid figure{ background:#fff; border:1px solid var(--line); padding:6px; }
+  .vid-grid video{ width:100%; display:block; background:#fff; }
+  .vid-grid figcaption{ font-family:var(--sans); font-size:11px; color:var(--ink-dim); margin-top:6px; }
+  .pe-video video{ width:100%; display:block; background:#fff; }
+  .lightbox{ position:fixed; inset:0; z-index:100; background:rgba(12,18,36,0.92); display:none; flex-direction:column; align-items:center; justify-content:center; padding:56px 64px 24px; }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:100%; max-height:calc(100vh - 140px); background:#fff; object-fit:contain; }
+  .lb-cap{ font-family:var(--sans); font-size:12.5px; color:#fff; margin-top:14px; text-align:center; max-width:900px; }
+  .lb-count{ color:rgba(255,255,255,0.55); margin-left:10px; }
+  .lb-btn{ position:absolute; background:none; border:1px solid rgba(255,255,255,0.35); color:#fff; font-family:var(--sans); font-size:20px; width:44px; height:44px; cursor:pointer; }
+  .lb-btn:hover{ border-color:var(--gold); color:var(--gold); }
+  .lb-close{ top:14px; right:16px; }
+  .lb-prev{ left:12px; top:50%; transform:translateY(-50%); }
+  .lb-next{ right:12px; top:50%; transform:translateY(-50%); }
+  @media (max-width:640px){
+    .lightbox{ padding:56px 8px 16px; }
+    .lb-prev, .lb-next{ top:auto; bottom:12px; transform:none; }
+    .fig-grid{ grid-template-columns:repeat(2, 1fr); }
+  }
+
+  /* ---------- 3D CAD viewer ---------- */
+  .cad-viewer{ padding:14px 18px 16px; }
+  .cad-tabs{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .cad-tab{ font-family:var(--sans); font-size:11px; letter-spacing:.04em; text-transform:uppercase; padding:7px 12px; border:1px solid var(--line-strong); background:#fff; color:var(--navy); cursor:pointer; }
+  .cad-tab:hover{ border-color:var(--gold); color:var(--gold); }
+  .cad-tab.active{ background:var(--navy); border-color:var(--navy); color:#fff; }
+  .cad-stage{ position:relative; height:440px; border:1px solid var(--line); background:#f4f3ef; touch-action:none; }
+  .cad-stage canvas{ width:100%; height:100%; display:block; cursor:grab; }
+  .cad-stage canvas:active{ cursor:grabbing; }
+  .cad-status{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--sans); font-size:12px; color:var(--ink-faint); pointer-events:none; }
+  .cad-status[hidden]{ display:none; }
+  .cad-foot{ display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:10px; font-family:var(--sans); font-size:11.5px; color:var(--ink-dim); }
+  .cad-note{ flex:1; min-width:200px; }
+  .cad-hint{ color:var(--ink-faint); font-size:11px; }
+  .cad-reset{ font-family:var(--sans); font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; padding:6px 11px; border:1px solid var(--line-strong); background:#fff; color:var(--navy); cursor:pointer; }
+  .cad-reset:hover{ border-color:var(--gold); color:var(--gold); }
+  .doc-library--inset{ margin:6px 0 14px; background:#fff; }
+  .vid-grid--tall{ grid-template-columns:repeat(auto-fill, minmax(240px, 320px)); }
+  @media (max-width:640px){ .cad-stage{ height:340px; } }
+
   /* ---------- project lead photo ---------- */
   .pe-photo{ border:1px solid var(--navy); padding:8px; margin:6px 0 20px; max-width:560px; }
   .pe-photo-inner{ border:1px solid var(--gold); overflow:hidden; }
@@ -248,6 +308,7 @@
     .portrait-frame{ max-width:280px; order:-1; }
     .instrument{ opacity:.5; right:-220px; }
     .about-grid{ grid-template-columns:1fr; }
+    .about-grid--panel-only .panel{ grid-template-columns:1fr; }
     .resume-grid{ grid-template-columns:1fr; }
     .contact-grid{ grid-template-columns:1fr; }
     .project-entry{ grid-template-columns:1fr; gap:8px; }
@@ -342,10 +403,13 @@
       <div class="eyebrow">About</div>
       <h2>Turning Ideas Into Working Systems</h2>
     </div>
-    <div class="about-grid">
-      <div class="reveal">
-        <p>ADD INFO HERE</p>
-      </div>
+    <div class="about-grid about-grid--panel-only">
+      <!-- ADD STUFF HERE: your About text goes in this spot.
+           When you add it, paste this block back in and delete "about-grid--panel-only" from the line above:
+           <div class="reveal">
+             <p>Your first paragraph...</p>
+           </div>
+      -->
       <div class="reveal">
         <div class="panel">
           <div class="panel-block">
@@ -372,7 +436,7 @@
           </div>
           <div class="panel-block">
             <h4>Hardware &amp; Lab</h4>
-            <p class="plain">ESP32 · Arduino · Raspberry Pi (Pico) · Servos · Stepper &amp; gantry systems · IMU · Temperature sensors · SEM / XRD · SLM 3D printing · FDM 3D printing (incl. TPU) · OrcaSlicer</p>
+            <p class="plain">ESP32 · Arduino · Raspberry Pi (Pico) · Servos · Stepper &amp; gantry systems · IMU · Temperature sensors · SEM / XRD · SLM 3D printing · FDM 3D printing (incl. TPU 95A) · Bambu Lab P1S · Bambu Studio · OrcaSlicer</p>
           </div>
           <div class="panel-block">
             <h4>Technical</h4>
@@ -401,22 +465,208 @@
       <div>
         <div class="pe-title">Collapsible SpiRobs Robotic Arm</div>
         <div class="pe-org">ME 555, Continuum Robotics, Duke · 4-person team · Aug 2026 – Present</div>
-        <p class="pe-desc">Design, control, and assembly of a collapsible, tendon-driven continuum robotic arm.</p>
+        <div class="pe-photo pe-video">
+          <div class="pe-photo-inner"><video src="assets/projects/spirobs/video/spirobs_teleop_demo.mp4" poster="assets/projects/spirobs/video/spirobs_teleop_demo.jpg" autoplay muted loop playsinline preload="metadata" controls aria-label="The arm bending as it is steered from a control interface on the computer"></video></div>
+          <div class="pe-photo-cap">The arm steered from the PC control interface</div>
+        </div>
+        <p class="pe-desc">A tendon-driven continuum arm based on the SpiRobs logarithmic-spiral design (Wang &amp; Freris, 2023), built so it can collapse to a fraction of its length as well as curl and steer. It's about 10 in long with 13 segments printed in TPU 95A, and three tendons spaced 120° apart are wound onto spools by ST3215 serial bus servos. The class version is finished at design version 23, with an in-person demo; I'm continuing a redesigned version on my own.</p>
+        <div class="pe-stat">The final print collapses from 260 mm to about 127 mm (5 in), roughly half its extended length.</div>
+        <div class="pe-subhead">My contributions</div>
         <ul class="pe-list">
-          <li>Independently iterated the 2D planar arm through 5 SolidWorks design-for-manufacturing revisions, resolving cracking, layer delamination, weak thin connections, and undersized holes by thickening the spine and tuning TPU 95A print settings.</li>
-          <li>Optimized segment angles and added cutouts so the design collapses ~40% shorter (CAD estimate).</li>
-          <li>Extending the design to 3D: diagnosing first-print failures by scaling the model up 30% and revising support settings, with ESP32 teleoperation of three nitinol tendons planned (two for left/right bending, one for extension/contraction).</li>
+          <li>Designed the 2D planar arm, starting from the original SpiRobs geometry: thickened the connecting spine and tuned print settings to fix cracking, layer delamination, and undersized holes, then optimized the segment angles and added a large cutout in each segment so the arm can collapse.</li>
+          <li>Took the planar design into 3D with the team, iterating to design version 23, the final version for the class.</li>
+          <li>Helped debug and test the open-loop motor control, which runs from a PC or an Xbox controller. The tendons are braided polyethylene fishing line, chosen over nitinol for cost.</li>
+          <li>A creep test showed that TPU 95A slowly deforms over time, which affects the arm's shape long term, so we're looking at other materials.</li>
         </ul>
-        <div class="pe-tags"><span>SolidWorks</span><span>Design for Manufacturing</span><span>TPU 3D Printing</span><span>ESP32</span><span>Continuum Robotics</span></div>
+        <div class="pe-subhead">Team results</div>
+        <ul class="pe-list">
+          <li>Scaled segment sizes match the SpiRobs reference within about 0.1 mm, except the rounded tip segment.</li>
+          <li>A MATLAB cable-driven model built from our CAD shows the three intended behaviors: one tendon curls the arm toward it, two steer the bend through 360°, and all three pulled together shorten the arm without bending it. The team also ran MuJoCo simulations.</li>
+          <li>To stop the arm from bending at the base first and to keep the small tip segments easy to compress, we tapered the spine and wall thickness along the arm and used gradient infill.</li>
+        </ul>
+        <div class="pe-subhead">Printing TPU 95A on a Bambu Lab P1S</div>
+        <ul class="pe-list">
+          <li><strong>Weak layer adhesion.</strong> TPU absorbs moisture and stretches in the extruder at normal speeds. I dried the spool, fed it from the external spool holder instead of the AMS to cut PTFE-tube friction, raised the nozzle temperature 10–15 °C, set the flow ratio to about 1.03, and raised the infill/wall overlap to 25%.</li>
+          <li><strong>Corners lifting off the bed.</strong> Uneven cooling in the enclosed chamber pulled the corners up. I turned the auxiliary fan down to 0–10%, washed the textured PEI plate with dish soap and water, set the bed to 45–50 °C, and added a brim.</li>
+          <li><strong>Drooping overhangs.</strong> Hot TPU sagged before it set. I slowed overhangs to 10–25 mm/s, ramped the part-cooling fan to 80–100% on overhangs only, and left the door slightly open for cooler air.</li>
+          <li><strong>Warping in the upper layers.</strong> I traced it to expansion and contraction as the layers cooled, and fixed it.</li>
+        </ul>
+        <div class="pe-future">
+          <div class="pe-subhead">Future Work</div>
+          <p class="pe-note">A personal follow-on design, separate from the class project. The parts below are in CAD and haven't been printed or tested yet.</p>
+          <ul class="pe-list">
+            <li>A new segment geometry that moves away from the SpiRobs logarithmic spiral, with smaller segments and fewer overhangs so it prints more cleanly.</li>
+            <li>A housing that holds the arm in tension to keep its shape and slow creep, plus several new mechanical mechanisms, including a linear actuator.</li>
+            <li>Possibly a sleeve around the arm with PTFE tubing to reduce friction on the tendons.</li>
+            <li>An inverse kinematics study and MuJoCo simulations of the new arm.</li>
+            <li>A camera and computer vision at the end effector.</li>
+            <li>Closed-loop control, with the code written myself.</li>
+            <li>Testing materials other than TPU 95A.</li>
+          </ul>
+          <div class="doc-library doc-library--inset">
+          <div class="doc-row">
+            <div class="doc-row-main">
+              <div class="doc-badge">3D</div>
+              <div class="doc-info"><div class="doc-title">Follow-On Design: 3D CAD Viewer (3 parts)</div><div class="doc-meta">Rotate and zoom the new arm, linear actuator, and connector in your browser</div></div>
+              <div class="doc-actions"><button class="doc-btn primary" onclick="togglePanel('spifuture',this)">View</button></div>
+            </div>
+            <div class="doc-panel" id="panel-spifuture"><div class="cad-viewer">
+              <div class="cad-tabs"><button type="button" class="cad-tab active" data-src="assets/projects/spirobs/models/future_robot_arm_v4.glb" data-note="Follow-on arm, version 4 in CAD">New arm (v4)</button><button type="button" class="cad-tab" data-src="assets/projects/spirobs/models/future_linear_actuator_v1.glb" data-note="Linear actuator housing, version 1 in CAD">Linear actuator (v1)</button><button type="button" class="cad-tab" data-src="assets/projects/spirobs/models/future_arm_connector_v1.glb" data-note="Arm connector, version 1 in CAD">Arm connector (v1)</button></div>
+              <div class="cad-stage"><div class="cad-status"></div></div>
+              <div class="cad-foot"><span class="cad-note"></span><span class="cad-hint">Drag to rotate · scroll to zoom · right-drag to pan</span><button type="button" class="cad-reset">Reset view</button></div>
+            </div></div>
+          </div>
+          </div>
+        </div>
+        <div class="pe-tags"><span>SolidWorks</span><span>Design for Manufacturing</span><span>TPU 95A 3D Printing</span><span>Bambu Studio</span><span>Tendon-Driven</span><span>ST3215 Servos</span><span>Continuum Robotics</span></div>
+
+        <div class="doc-library">
+          <div class="doc-library-head">Project Files</div>
+          <div class="doc-row">
+            <div class="doc-row-main">
+              <div class="doc-badge">3D</div>
+              <div class="doc-info"><div class="doc-title">Class Arm: 3D CAD Viewer (5 parts)</div><div class="doc-meta">Rotate and zoom the arm, actuation base, pulley, and mounts in your browser</div></div>
+              <div class="doc-actions"><button class="doc-btn primary" onclick="togglePanel('spicad3d',this)">View</button></div>
+            </div>
+            <div class="doc-panel" id="panel-spicad3d"><div class="cad-viewer">
+              <div class="cad-tabs"><button type="button" class="cad-tab active" data-src="assets/projects/spirobs/models/class_arm_v23.glb" data-note="Continuum arm, design V23 (final class version): 13 TPU 95A segments and the triangular base plate">Arm (V23)</button><button type="button" class="cad-tab" data-src="assets/projects/spirobs/models/class_base.glb" data-note="Base that holds the servos for the three tendons">Actuation base</button><button type="button" class="cad-tab" data-src="assets/projects/spirobs/models/class_pulley.glb" data-note="Tendon spool">Pulley</button><button type="button" class="cad-tab" data-src="assets/projects/spirobs/models/class_mount_top.glb" data-note="Top mount plate">Mount (top)</button><button type="button" class="cad-tab" data-src="assets/projects/spirobs/models/class_mount_bottom.glb" data-note="Bottom mount plate">Mount (bottom)</button></div>
+              <div class="cad-stage"><div class="cad-status"></div></div>
+              <div class="cad-foot"><span class="cad-note"></span><span class="cad-hint">Drag to rotate · scroll to zoom · right-drag to pan</span><button type="button" class="cad-reset">Reset view</button></div>
+            </div></div>
+          </div>
+          <div class="doc-row">
+            <div class="doc-row-main">
+              <div class="doc-badge">IMG</div>
+              <div class="doc-info"><div class="doc-title">CAD Drawings (4)</div><div class="doc-meta">Side, top, and section views of the class arm · click to enlarge</div></div>
+              <div class="doc-actions"><button class="doc-btn primary" onclick="togglePanel('spidraw',this)">View</button></div>
+            </div>
+            <div class="doc-panel" id="panel-spidraw"><div class="fig-grid"><button type="button" class="fig-thumb" data-gallery="spicad" data-full="assets/projects/spirobs/cad/cad_side_view.jpg" data-cap="Side view: 13 tapered diamond segments on the base"><img src="assets/projects/spirobs/thumbs/cad_side_view.jpg" alt="Side view: 13 tapered diamond segments on the base" loading="lazy"><span>Side view: 13 tapered diamond segments on the base</span></button><button type="button" class="fig-thumb" data-gallery="spicad" data-full="assets/projects/spirobs/cad/cad_top_view.jpg" data-cap="Top view: three spines at 120°, each with a tendon channel"><img src="assets/projects/spirobs/thumbs/cad_top_view.jpg" alt="Top view: three spines at 120°, each with a tendon channel" loading="lazy"><span>Top view: three spines at 120°, each with a tendon channel</span></button><button type="button" class="fig-thumb" data-gallery="spicad" data-full="assets/projects/spirobs/cad/cad_top_section.jpg" data-cap="Top view with section line A–A"><img src="assets/projects/spirobs/thumbs/cad_top_section.jpg" alt="Top view with section line A–A" loading="lazy"><span>Top view with section line A–A</span></button><button type="button" class="fig-thumb" data-gallery="spicad" data-full="assets/projects/spirobs/cad/cad_section_a.jpg" data-cap="Section A–A through one spine"><img src="assets/projects/spirobs/thumbs/cad_section_a.jpg" alt="Section A–A through one spine" loading="lazy"><span>Section A–A through one spine</span></button></div></div>
+          </div>
+          <div class="doc-row">
+            <div class="doc-row-main">
+              <div class="doc-badge">VIDEO</div>
+              <div class="doc-info"><div class="doc-title">Tendon Test on the Actuation Base</div><div class="doc-meta">Short clip of the arm mounted on the servo base</div></div>
+              <div class="doc-actions"><button class="doc-btn primary" onclick="togglePanel('spivid',this)">View</button></div>
+            </div>
+            <div class="doc-panel" id="panel-spivid"><div class="vid-grid vid-grid--tall"><figure><video src="assets/projects/spirobs/video/spirobs_arm_on_base.mp4" poster="assets/projects/spirobs/video/spirobs_arm_on_base.jpg" controls playsinline preload="none"></video><figcaption>Testing the tendons on the actuation base</figcaption></figure></div></div>
+          </div>
+          <div class="doc-row">
+            <div class="doc-row-main">
+              <div class="doc-badge">SLIDES</div>
+              <div class="doc-info"><div class="doc-title">Midterm Presentation</div><div class="doc-meta">Team presentation · goals, iteration process, modeling vs SpiRobs, MATLAB simulations, components, design issues</div></div>
+              <div class="doc-actions"><button class="doc-btn primary" onclick="toggleDoc('spipres','assets/projects/spirobs/docs/SpiRobs_Midterm_Presentation.pdf','pdf',this)">View</button><a class="doc-btn" href="assets/projects/spirobs/docs/SpiRobs_Midterm_Presentation.pdf" download>Download</a></div>
+            </div>
+            <div class="doc-panel" id="panel-spipres"></div>
+          </div>
+          <div class="doc-row">
+            <div class="doc-row-main">
+              <div class="doc-badge">PDF</div>
+              <div class="doc-info"><div class="doc-title">Mid-Semester Project Report</div><div class="doc-meta">Team report · modeling, simulation results and limits, component selection, design issues and fixes</div></div>
+              <div class="doc-actions"><button class="doc-btn primary" onclick="toggleDoc('spirep','assets/projects/spirobs/docs/SpiRobs_Mid_Semester_Report.pdf','pdf',this)">View</button><a class="doc-btn" href="assets/projects/spirobs/docs/SpiRobs_Mid_Semester_Report.pdf" download>Download</a></div>
+            </div>
+            <div class="doc-panel" id="panel-spirep"></div>
+          </div>
+          <div class="doc-row">
+            <div class="doc-row-main">
+              <div class="doc-badge">PDF</div>
+              <div class="doc-info"><div class="doc-title">Project Proposal</div><div class="doc-meta">Team proposal · motivation, objectives, methods, evaluation criteria, timeline</div></div>
+              <div class="doc-actions"><button class="doc-btn primary" onclick="toggleDoc('spiprop','assets/projects/spirobs/docs/SpiRobs_Project_Proposal.pdf','pdf',this)">View</button><a class="doc-btn" href="assets/projects/spirobs/docs/SpiRobs_Project_Proposal.pdf" download>Download</a></div>
+            </div>
+            <div class="doc-panel" id="panel-spiprop"></div>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="reveal project-entry no-date">
       <div>
-        <div class="pe-title">Observer-Based Fault Detection &amp; Isolation for Industrial Systems</div>
-        <div class="pe-org">ME 627, Duke · Solo project · Oct 2026 – Present</div>
-        <p class="pe-desc">Model-based diagnosis of gradual sensor and actuator faults to support predictive maintenance. Building a state-observer bank in Python (python-control, NumPy) for residual generation, fault injection, and isolability analysis of sensor drift and loss of actuator authority. Expected completion December 2026.</p>
-        <div class="pe-tags"><span>Python</span><span>python-control</span><span>NumPy</span><span>State Observers</span><span>Fault Detection</span></div>
+        <div class="pe-title">Observer-Based Fault Detection &amp; Isolation: Quadruple-Tank Process</div>
+        <div class="pe-org">ME 627, Linear System Theory &amp; Machine Learning, Duke · Solo project · Oct – Dec 2026</div>
+        <div class="pe-photo pe-video">
+          <div class="pe-photo-inner"><video src="assets/projects/fault-detection/anim/Pminus_pump2.mp4" poster="assets/projects/fault-detection/anim/Pminus_pump2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Simulation of pump 2 losing 20% of its flow and the diagnosis lights identifying it"></video></div>
+          <div class="pe-photo-cap">Live simulation: pump 2 loses 20% of its flow, and the observer bank names it</div>
+        </div>
+        <p class="pe-desc">Faults in real equipment usually build up quietly: a sensor drifts or a pump loses flow, and every reading still looks plausible. This project builds and tests a model-based system that detects those faults and identifies which component failed, using the quadruple-tank process (Johansson, 2000) as the benchmark. Everything runs in Python (NumPy, python-control) at both of Johansson's operating points: P− (minimum phase) and P+ (non-minimum phase).</p>
+        <div class="pe-stat">At P−, a bank of observers plus two unknown-input observers named the failed component in all 5 single-fault cases (sensor 1, sensor 2, pump 1, pump 2, and healthy). A CUSUM alarm cut the Kalman filter's smallest reliably detected pump loss from 30% to 5%, with no false alarms in any healthy run.</div>
+        <div class="pe-subhead">What I built</div>
+        <ul class="pe-list">
+          <li>A nonlinear quadruple-tank model with a closed-form steady state and a hand-derived linearization, checked against a finite-difference Jacobian and Johansson's published time constants. All 30 automated validation checks pass at both operating points.</li>
+          <li>Six state observers (open loop, Luenberger, high-gain, Kalman, switched, and extended Kalman), each proven exponentially stable with a Lyapunov certificate.</li>
+          <li>Fault injection for sensor bias, slow sensor drift, pump loss of effectiveness, and two faults at once, with a Monte Carlo study over 10 noise seeds per fault size.</li>
+          <li>Fault isolation with a dedicated observer scheme (one observer per sensor) and two unknown-input observers, each decoupled from one pump after checking the existence condition rank(CE) = rank(E).</li>
+          <li>A two-sided CUSUM alarm that adds up small, persistent residual offsets, and a data-driven parity detector learned from healthy data by SVD, with no physical model, for comparison.</li>
+          <li>A structural analysis with the Fault Diagnosis Toolbox, which confirmed redundancy 2 and found the same four residuals as the hand-designed bank.</li>
+        </ul>
+        <div class="pe-subhead">What the results show</div>
+        <ul class="pe-list">
+          <li>The better an observer tracks the state, the more of a persistent fault it absorbs. With the 3σ rule, the high-gain observer missed every fault, while open loop and the observer bank caught the smallest ones.</li>
+          <li>A slow drift of 0.01 mm/s slipped past every closed-loop observer with the 3σ rule. With CUSUM, the observer bank caught it after 78.7 s.</li>
+          <li>The data-driven detector caught 1 mm sensor biases and a 5% loss on pump 1, but it produces one combined statistic, so it can't say which part failed.</li>
+          <li>Two sensors allow at most two independent residuals, so two simultaneous faults can mask each other. That limit comes from the structure of the system, and the simulations match it.</li>
+          <li>At P+ the structure is the same, but pump faults reach the sensors more weakly. The bank named the failed part in only 3 of 5 cases, and both pump faults came back as "multiple faults?".</li>
+        </ul>
+        <p class="pe-note">Limits: simulation only, with an observer model identical to the plant. The linear observers are valid near the operating point (3.1% model error for ±0.3 V steps, 13.6% for ±1.5 V).</p>
+        <div class="pe-subhead">Key figures</div>
+        <div class="fig-grid"><button type="button" class="fig-thumb" data-gallery="key" data-full="assets/projects/fault-detection/pminus/figure23_summary_one_fault_all_approaches.png" data-cap="Fig. 23 · One fault, four approaches: pump 2 at 80%"><img src="assets/projects/fault-detection/thumbs/pminus/figure23_summary_one_fault_all_approaches.png" alt="Fig. 23 · One fault, four approaches: pump 2 at 80%" loading="lazy"><span>Fig. 23 · One fault, four approaches: pump 2 at 80%</span></button><button type="button" class="fig-thumb" data-gallery="key" data-full="assets/projects/fault-detection/pminus/table04_isolation.png" data-cap="Table 4 · Fault isolation with the DOS bank and two UIOs"><img src="assets/projects/fault-detection/thumbs/pminus/table04_isolation.png" alt="Table 4 · Fault isolation with the DOS bank and two UIOs" loading="lazy"><span>Table 4 · Fault isolation with the DOS bank and two UIOs</span></button><button type="button" class="fig-thumb" data-gallery="key" data-full="assets/projects/fault-detection/pminus/table08_detection_limits.png" data-cap="Table 8 · Smallest fault detected in every run"><img src="assets/projects/fault-detection/thumbs/pminus/table08_detection_limits.png" alt="Table 8 · Smallest fault detected in every run" loading="lazy"><span>Table 8 · Smallest fault detected in every run</span></button><button type="button" class="fig-thumb" data-gallery="key" data-full="assets/projects/fault-detection/pminus/table10_operating_point_comparison.png" data-cap="Table 10 · Operating point P− vs P+"><img src="assets/projects/fault-detection/thumbs/pminus/table10_operating_point_comparison.png" alt="Table 10 · Operating point P− vs P+" loading="lazy"><span>Table 10 · Operating point P− vs P+</span></button></div>
+        <div class="pe-tags"><span>Python</span><span>NumPy</span><span>python-control</span><span>Kalman Filter</span><span>State Observers</span><span>Fault Detection &amp; Isolation</span><span>Lyapunov Stability</span><span>Predictive Maintenance</span></div>
+
+        <div class="doc-library">
+          <div class="doc-library-head">More from this project · click any figure to enlarge</div>
+
+          <div class="doc-row">
+            <div class="doc-row-main">
+              <div class="doc-badge">VIDEO</div>
+              <div class="doc-info">
+                <div class="doc-title">Simulation Animations (3)</div>
+                <div class="doc-meta">Tank levels, residuals, and diagnosis lights updating live: one fault, two masking faults, and the P+ case</div>
+              </div>
+              <div class="doc-actions">
+                <button class="doc-btn primary" onclick="togglePanel('fdianim',this)">View</button>
+              </div>
+            </div>
+            <div class="doc-panel" id="panel-fdianim"><div class="vid-grid"><figure><video src="assets/projects/fault-detection/anim/Pminus_pump2.mp4" poster="assets/projects/fault-detection/anim/Pminus_pump2.jpg" controls muted loop playsinline preload="none"></video><figcaption>P− · pump 2 at 80%: a single fault, named correctly</figcaption></figure><figure><video src="assets/projects/fault-detection/anim/Pminus_y1_bias_pump1.mp4" poster="assets/projects/fault-detection/anim/Pminus_y1_bias_pump1.jpg" controls muted loop playsinline preload="none"></video><figcaption>P− · two faults at once: y1 bias + pump 1 (masking)</figcaption></figure><figure><video src="assets/projects/fault-detection/anim/Pplus_pump1.mp4" poster="assets/projects/fault-detection/anim/Pplus_pump1.jpg" controls muted loop playsinline preload="none"></video><figcaption>P+ · pump 1 at 80%: where isolation weakens</figcaption></figure></div></div>
+          </div>
+
+          <div class="doc-row">
+            <div class="doc-row-main">
+              <div class="doc-badge">FIGS</div>
+              <div class="doc-info">
+                <div class="doc-title">More Figures — P− (8)</div>
+                <div class="doc-meta">How the observers estimate, absorb, and isolate faults, CUSUM vs the 3σ rule, and the structural isolation limit</div>
+              </div>
+              <div class="doc-actions">
+                <button class="doc-btn primary" onclick="togglePanel('fdimore',this)">View</button>
+              </div>
+            </div>
+            <div class="doc-panel" id="panel-fdimore"><div class="fig-grid"><button type="button" class="fig-thumb" data-gallery="more" data-full="assets/projects/fault-detection/pminus/figure06_observer_convergence.png" data-cap="Fig. 6 · Six observers estimating the unmeasured top tanks"><img src="assets/projects/fault-detection/thumbs/pminus/figure06_observer_convergence.png" alt="Fig. 6 · Six observers estimating the unmeasured top tanks" loading="lazy"><span>Fig. 6 · Six observers estimating the unmeasured top tanks</span></button><button type="button" class="fig-thumb" data-gallery="more" data-full="assets/projects/fault-detection/pminus/figure07_kalman_bias_detection.png" data-cap="Fig. 7 · Kalman residuals detect a +5 mm bias, then absorb it"><img src="assets/projects/fault-detection/thumbs/pminus/figure07_kalman_bias_detection.png" alt="Fig. 7 · Kalman residuals detect a +5 mm bias, then absorb it" loading="lazy"><span>Fig. 7 · Kalman residuals detect a +5 mm bias, then absorb it</span></button><button type="button" class="fig-thumb" data-gallery="more" data-full="assets/projects/fault-detection/pminus/figure15_dos_residuals.png" data-cap="Fig. 15 · DOS bank residuals: one observer per sensor"><img src="assets/projects/fault-detection/thumbs/pminus/figure15_dos_residuals.png" alt="Fig. 15 · DOS bank residuals: one observer per sensor" loading="lazy"><span>Fig. 15 · DOS bank residuals: one observer per sensor</span></button><button type="button" class="fig-thumb" data-gallery="more" data-full="assets/projects/fault-detection/pminus/figure16_uio_residuals.png" data-cap="Fig. 16 · UIO residuals: each UIO is blind to one pump"><img src="assets/projects/fault-detection/thumbs/pminus/figure16_uio_residuals.png" alt="Fig. 16 · UIO residuals: each UIO is blind to one pump" loading="lazy"><span>Fig. 16 · UIO residuals: each UIO is blind to one pump</span></button><button type="button" class="fig-thumb" data-gallery="more" data-full="assets/projects/fault-detection/pminus/figure18_cusum_example.png" data-cap="Fig. 18 · CUSUM catches a fault the 3σ rule misses"><img src="assets/projects/fault-detection/thumbs/pminus/figure18_cusum_example.png" alt="Fig. 18 · CUSUM catches a fault the 3σ rule misses" loading="lazy"><span>Fig. 18 · CUSUM catches a fault the 3σ rule misses</span></button><button type="button" class="fig-thumb" data-gallery="more" data-full="assets/projects/fault-detection/pminus/figure20_detection_rate.png" data-cap="Fig. 20 · Detection rate vs fault size (3σ rule)"><img src="assets/projects/fault-detection/thumbs/pminus/figure20_detection_rate.png" alt="Fig. 20 · Detection rate vs fault size (3σ rule)" loading="lazy"><span>Fig. 20 · Detection rate vs fault size (3σ rule)</span></button><button type="button" class="fig-thumb" data-gallery="more" data-full="assets/projects/fault-detection/pminus/figure22_detection_rate_cusum.png" data-cap="Fig. 22 · Detection rate vs fault size (CUSUM)"><img src="assets/projects/fault-detection/thumbs/pminus/figure22_detection_rate_cusum.png" alt="Fig. 22 · Detection rate vs fault size (CUSUM)" loading="lazy"><span>Fig. 22 · Detection rate vs fault size (CUSUM)</span></button><button type="button" class="fig-thumb" data-gallery="more" data-full="assets/projects/fault-detection/pminus/structural_isolability.png" data-cap="Structural fault isolability (Fault Diagnosis Toolbox)"><img src="assets/projects/fault-detection/thumbs/pminus/structural_isolability.png" alt="Structural fault isolability (Fault Diagnosis Toolbox)" loading="lazy"><span>Structural fault isolability (Fault Diagnosis Toolbox)</span></button></div></div>
+          </div>
+
+          <div class="doc-row">
+            <div class="doc-row-main">
+              <div class="doc-badge">FIGS</div>
+              <div class="doc-info">
+                <div class="doc-title">At P+ (Non-Minimum Phase) (2)</div>
+                <div class="doc-meta">The same pump fault at the second operating point, where the two pump faults can no longer be told apart</div>
+              </div>
+              <div class="doc-actions">
+                <button class="doc-btn primary" onclick="togglePanel('fdipp',this)">View</button>
+              </div>
+            </div>
+            <div class="doc-panel" id="panel-fdipp"><div class="fig-grid"><button type="button" class="fig-thumb" data-gallery="pp" data-full="assets/projects/fault-detection/pplus/figure23_summary_one_fault_all_approaches.png" data-cap="Fig. 23 · One fault, four approaches: pump 2 at 80% [P+]"><img src="assets/projects/fault-detection/thumbs/pplus/figure23_summary_one_fault_all_approaches.png" alt="Fig. 23 · One fault, four approaches: pump 2 at 80% [P+]" loading="lazy"><span>Fig. 23 · One fault, four approaches: pump 2 at 80% [P+]</span></button><button type="button" class="fig-thumb" data-gallery="pp" data-full="assets/projects/fault-detection/pplus/table04_isolation.png" data-cap="Table 4 · Fault isolation with the DOS bank and two UIOs [P+]"><img src="assets/projects/fault-detection/thumbs/pplus/table04_isolation.png" alt="Table 4 · Fault isolation with the DOS bank and two UIOs [P+]" loading="lazy"><span>Table 4 · Fault isolation with the DOS bank and two UIOs [P+]</span></button></div></div>
+          </div>
+          <div class="doc-row">
+            <div class="doc-row-main">
+              <div class="doc-badge">ZIP</div>
+              <div class="doc-info">
+                <div class="doc-title">Full Figure Set</div>
+                <div class="doc-meta">All 66 figures and tables at both operating points, all 5 animations, and the 29-figure development log · ZIP, 8 MB</div>
+              </div>
+              <div class="doc-actions">
+                <a class="doc-btn primary" href="assets/projects/fault-detection/Fault_Detection_Full_Figure_Set.zip" download>Download</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -790,8 +1040,8 @@
     </div>
 
     <div class="research-cta reveal">
-      <p><strong>The condensed version</strong> — research, projects, experience, and leadership on one page — is in the résumé.</p>
-      <a href="assets/resume/Kevin_Rivera_Resume_2026.pdf" download="Kevin_Rivera_Resume_2026.pdf" class="btn btn-ghost">Download Résumé ↓</a>
+      <p><strong>The full record</strong> — research, projects, experience, and leadership — is in the résumé.</p>
+      <a href="assets/resume/Kevin_Rivera_Master_Resume.pdf" download="Kevin_Rivera_Master_Resume.pdf" class="btn btn-ghost">Download Résumé ↓</a>
     </div>
 
   </div>
@@ -810,7 +1060,7 @@
       <div class="course-school">Graduate — Duke University<span>M.Eng. Robotics &amp; Autonomy · In Progress</span></div>
       <div class="course-group">
         <div class="course-chips">
-          <span class="course-chip">Linear System Theory &amp; Machine Learning</span>
+          <span class="course-chip"><span class="code">ME 627</span>Linear System Theory &amp; Machine Learning</span>
           <span class="course-chip"><span class="code">ME 555</span>Continuum Robotics</span>
           <span class="course-chip">Management in High Tech Industries</span>
         </div>
@@ -888,31 +1138,23 @@
     </div>
     <div class="resume-grid">
       <div class="resume-copy reveal">
-        <p>Two versions: a one-page technical résumé, and a master résumé with the full detail on every role and project.</p>
+        <p>Every role and project in full detail, on two pages.</p>
         <div class="resume-options">
-          <div class="resume-opt active" data-src="assets/resume/Kevin_Rivera_Resume_2026.pdf" data-label="Technical Résumé">
-            <div class="resume-opt-title">Technical Résumé</div>
-            <div class="resume-opt-meta">Current · 1 page · PDF</div>
-            <div class="doc-actions">
-              <button class="doc-btn primary" onclick="showResume(this)">Viewing</button>
-              <a class="doc-btn" href="assets/resume/Kevin_Rivera_Resume_2026.pdf" download="Kevin_Rivera_Technical_Resume.pdf">Download</a>
-            </div>
-          </div>
-          <div class="resume-opt" data-src="assets/resume/Kevin_Rivera_Master_Resume.pdf" data-label="Master Résumé">
+          <div class="resume-opt active">
             <div class="resume-opt-title">Master Résumé</div>
             <div class="resume-opt-meta">Full detail · 2 pages · PDF</div>
             <div class="doc-actions">
-              <button class="doc-btn primary" onclick="showResume(this)">View</button>
+              <a class="doc-btn primary" href="assets/resume/Kevin_Rivera_Master_Resume.pdf" target="_blank" rel="noopener">Open</a>
               <a class="doc-btn" href="assets/resume/Kevin_Rivera_Master_Resume.pdf" download="Kevin_Rivera_Master_Resume.pdf">Download</a>
             </div>
           </div>
         </div>
       </div>
       <div class="reveal">
-        <div class="resume-frame-label" id="resumeLabel">Now showing: Technical Résumé</div>
+        <div class="resume-frame-label" id="resumeLabel">Now showing: Master Résumé</div>
         <div class="resume-frame">
         <div class="resume-frame-inner">
-          <embed src="assets/resume/Kevin_Rivera_Resume_2026.pdf" type="application/pdf" id="resumeEmbed">
+          <embed src="assets/resume/Kevin_Rivera_Master_Resume.pdf" type="application/pdf" id="resumeEmbed">
           <div class="resume-fallback" id="resumeFallback">Inline preview isn't available in this view — use the download button to open the full résumé.</div>
         </div>
         </div>
@@ -961,7 +1203,60 @@
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Figure viewer">
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous figure">‹</button>
+  <img id="lbImg" alt="">
+  <div class="lb-cap"><span id="lbCap"></span><span class="lb-count" id="lbCount"></span></div>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next figure">›</button>
+</div>
+
 <script>
+  function togglePanel(id, btn) {
+    const panel = document.getElementById('panel-' + id);
+    if (!panel) return;
+    const open = panel.classList.toggle('open');
+    if (btn) btn.textContent = open ? 'Hide' : 'View';
+    if (!open) panel.querySelectorAll('video').forEach(v => v.pause());
+    const viewer = panel.querySelector('.cad-viewer');
+    if (open && viewer) {
+      if (window.initCadViewer) window.initCadViewer(viewer);
+      else viewer.querySelector('.cad-status').textContent = 'The 3D viewer could not load. Refresh the page and try again.';
+    }
+  }
+
+  (function () {
+    const lb = document.getElementById('lightbox');
+    const img = document.getElementById('lbImg');
+    const cap = document.getElementById('lbCap');
+    const count = document.getElementById('lbCount');
+    let items = [], idx = 0, lastFocus = null;
+    function show(i) {
+      idx = (i + items.length) % items.length;
+      const t = items[idx];
+      img.src = t.dataset.full; img.alt = t.dataset.cap;
+      cap.textContent = t.dataset.cap;
+      count.textContent = items.length > 1 ? (idx + 1) + ' / ' + items.length : '';
+    }
+    function close() { lb.classList.remove('open'); img.src = ''; document.body.style.overflow = ''; if (lastFocus) lastFocus.focus(); }
+    document.querySelectorAll('.fig-thumb').forEach(t => t.addEventListener('click', () => {
+      items = Array.from(document.querySelectorAll('.fig-thumb[data-gallery="' + t.dataset.gallery + '"]'));
+      lastFocus = t; show(items.indexOf(t));
+      lb.classList.add('open'); document.body.style.overflow = 'hidden';
+      document.getElementById('lbClose').focus();
+    }));
+    document.getElementById('lbClose').addEventListener('click', close);
+    document.getElementById('lbPrev').addEventListener('click', () => show(idx - 1));
+    document.getElementById('lbNext').addEventListener('click', () => show(idx + 1));
+    lb.addEventListener('click', e => { if (e.target === lb) close(); });
+    document.addEventListener('keydown', e => {
+      if (!lb.classList.contains('open')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowLeft') show(idx - 1);
+      else if (e.key === 'ArrowRight') show(idx + 1);
+    });
+  })();
+
   function showResume(btn) {
     const opt = btn.closest('.resume-opt');
     document.querySelectorAll('.resume-opt').forEach(o => {
@@ -1050,5 +1345,6 @@
   }
 </script>
 
+<script type="module" src="assets/js/cad-viewer.js"></script>
 </body>
 </html>
